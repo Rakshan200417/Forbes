@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-[#F4F4F4] text-[#181716] mt-10 border-t border-[#E2E2E2]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-9 pb-8">
+      <div className="max-w-[1280px] 2xl:max-w-[1380px] mx-auto px-4 sm:px-6 pt-9 pb-8">
         {/* Top Row: Brand Logo + Horizontal Category Links */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-4 border-b border-[#181716]">
           <Link href="/" aria-label={`${siteConfig.brandName} Home`} className="shrink-0 mr-2">
@@ -132,7 +132,7 @@ export default function Footer() {
           {/* Col 4: Magazine Showcase + International Editions */}
           <div className="lg:col-span-5">
             {/* 3 Magazine Cover Cards */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               {[
                 {
                   title: siteConfig.brandName,
@@ -153,12 +153,12 @@ export default function Footer() {
                 <Link
                   key={mag.title}
                   href="/subscribe"
-                  className={`aspect-[3/4] bg-gradient-to-b ${mag.bg} text-white p-3 flex flex-col justify-between shadow-sm hover:opacity-95 transition-opacity`}
+                  className={`aspect-[3/4] bg-gradient-to-b ${mag.bg} text-white p-2 sm:p-3 flex flex-col justify-between shadow-sm hover:opacity-95 transition-opacity overflow-hidden`}
                 >
-                  <span className="text-[9px] tracking-[0.14em] uppercase text-white/75">
+                  <span className="text-[7.5px] sm:text-[9px] tracking-[0.12em] uppercase text-white/75 leading-tight">
                     {mag.sub}
                   </span>
-                  <span className="font-serif font-bold text-[18px] leading-tight">
+                  <span className="font-serif font-bold text-[13px] sm:text-[16px] lg:text-[18px] leading-tight break-words">
                     {mag.title}
                   </span>
                 </Link>

@@ -61,7 +61,7 @@ export default function Header({
     <>
       <header className="sticky top-0 z-50 w-full bg-[#181716] text-white border-b border-white/10">
         {/* Exact edge-to-edge full-width container so left & right controls sit at exact corners */}
-        <div className="w-full h-[56px] px-3 sm:px-4 flex items-center justify-between">
+        <div className="w-full h-[54px] sm:h-[56px] px-2.5 sm:px-4 2xl:px-6 flex items-center justify-between">
           {/* Far-Left Corner: Hamburger + Search icon (or circular X when Search Overlay is open) */}
           <div className="flex items-center">
             <button
@@ -98,7 +98,7 @@ export default function Header({
           </div>
 
           {/* Exact Center: Brand Masthead Logo */}
-          <div className="absolute left-1/2 -translate-x-1/2 flex items-center">
+          <div className="absolute left-1/2 -translate-x-1/2 flex items-center pointer-events-auto">
             <Link
               href="/"
               onClick={() => setIsSearchOpen(false)}
@@ -108,17 +108,17 @@ export default function Header({
               <img
                 src={siteConfig.logos.headerLight}
                 alt={siteConfig.brandName}
-                className="h-[30px] sm:h-[34px] w-auto select-none"
+                className="h-[24px] sm:h-[32px] lg:h-[34px] w-auto select-none"
               />
             </Link>
           </div>
 
           {/* Far-Right Corner: Subscribe CTA + Account/Notification Pill */}
-          <div className="flex items-center justify-end gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-end gap-1.5 sm:gap-3">
             <Link
               href="/subscribe"
               onClick={() => setIsSearchOpen(false)}
-              className="bg-[#DC0000] hover:bg-[#B30000] text-white text-[13px] font-semibold px-4 py-[7px] rounded-[4px] transition-colors whitespace-nowrap"
+              className="bg-[#DC0000] hover:bg-[#B30000] text-white text-[11.5px] sm:text-[13px] font-semibold px-2.5 sm:px-4 py-[6px] sm:py-[7px] rounded-[4px] transition-colors whitespace-nowrap"
             >
               Subscribe
             </Link>
@@ -127,17 +127,17 @@ export default function Header({
               type="button"
               onClick={handleToggleAccount}
               aria-label="Open account and notifications"
-              className="relative flex items-center gap-1 bg-[#2A2928] hover:bg-[#383736] border border-white/15 rounded-full pl-2.5 pr-2 py-1 transition-colors"
+              className="relative flex items-center gap-0.5 sm:gap-1 bg-[#2A2928] hover:bg-[#383736] border border-white/15 rounded-full pl-2 pr-1.5 py-1 sm:pl-2.5 sm:pr-2 sm:py-1 transition-colors"
             >
-              <span className="font-serif font-bold text-[15px] leading-none text-white">
+              <span className="font-serif font-bold text-[14px] sm:text-[15px] leading-none text-white">
                 {siteConfig.logos.monogram}
               </span>
               {notificationCount > 0 && (
-                <span className="absolute -top-1 left-4 min-w-[16px] h-[16px] px-1 rounded-full bg-[#DC0000] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                <span className="absolute -top-1 left-3.5 sm:left-4 min-w-[15px] sm:min-w-[16px] h-[15px] sm:h-[16px] px-1 rounded-full bg-[#DC0000] text-white text-[9.5px] sm:text-[10px] font-bold flex items-center justify-center leading-none">
                   {notificationCount}
                 </span>
               )}
-              <ChevronDown className="w-3.5 h-3.5 text-white/80 ml-0.5" />
+              <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/80 ml-0.5" />
             </button>
           </div>
         </div>

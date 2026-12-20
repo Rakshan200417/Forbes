@@ -124,12 +124,12 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
   return (
     <div
-      className="fixed inset-0 top-[56px] z-40 bg-[#181716] text-white overflow-y-auto"
+      className="fixed inset-0 top-[54px] sm:top-[56px] z-40 bg-[#181716] text-white overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Search and Navigation Directory"
     >
-      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 pt-6 pb-10">
+      <div className="max-w-[1380px] 2xl:max-w-[1480px] mx-auto px-4 sm:px-8 pt-5 sm:pt-6 pb-12">
         {/* Top Row: White Search Bar + Quick Action Pills */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div className="relative w-full lg:max-w-[440px]">

@@ -26,7 +26,7 @@ export default function FeaturedCarousel({ articles }: FeaturedCarouselProps) {
 
   return (
     <section className="w-full bg-white py-6">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] 2xl:max-w-[1380px] mx-auto px-4 sm:px-6">
         {/* Thick Black Top Rule */}
         <div className="border-t-[3px] border-[#181716] pt-4 mb-6">
           <h2 className="text-[22px] font-bold tracking-[-0.01em] text-[#181716]">
@@ -80,18 +80,18 @@ export default function FeaturedCarousel({ articles }: FeaturedCarouselProps) {
                 type="button"
                 onClick={() => setActiveIndex(prevIndex)}
                 aria-label="Previous featured story"
-                className="w-9 h-9 rounded-full bg-[#4A4A4A] text-white flex items-center justify-center"
+                className="w-10 h-10 rounded-full bg-[#4A4A4A] active:bg-[#181716] text-white flex items-center justify-center"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <span className="text-[12px] text-[#6F6F6F]">
+              <span className="text-[12px] text-[#6F6F6F] min-w-[44px] text-center">
                 {activeIndex + 1} / {total}
               </span>
               <button
                 type="button"
                 onClick={() => setActiveIndex(nextIndex)}
                 aria-label="Next featured story"
-                className="w-9 h-9 rounded-full bg-[#DC0000] text-white flex items-center justify-center"
+                className="w-10 h-10 rounded-full bg-[#DC0000] active:bg-[#B30000] text-white flex items-center justify-center"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>

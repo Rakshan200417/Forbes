@@ -35,7 +35,7 @@ function LoginCardContent() {
   };
 
   return (
-    <div className="bg-white w-full max-w-[540px] border border-[#EFEFEF] shadow-[0_2px_12px_rgba(0,0,0,0.04)] rounded-[4px] px-8 sm:px-14 py-10 sm:py-12">
+    <div className="bg-white w-full max-w-[540px] border border-[#EFEFEF] shadow-[0_2px_12px_rgba(0,0,0,0.04)] rounded-[4px] px-6 sm:px-14 py-8 sm:py-12">
       <h1 className="font-serif font-normal text-[30px] sm:text-[32px] leading-tight text-[#181716]">
         Enter Email To Continue
       </h1>

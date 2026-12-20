@@ -76,14 +76,14 @@ export default function CategoryBand({
 
       {/* Compact 2-Column Horizontal Cards Below Lead */}
       {bottomSlots.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 pt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 sm:gap-y-6 pt-5 sm:pt-6 divide-y divide-[#EFEFEF] sm:divide-y-0">
           {bottomSlots.map((item, idx) =>
             item ? (
               <article
                 key={item.id}
-                className={
+                className={`${idx > 0 ? "pt-5 sm:pt-0" : ""} ${
                   idx % 2 === 1 ? "sm:border-l sm:border-[#E6E6E6] sm:pl-6" : ""
-                }
+                }`}
               >
                 <Link
                   href={`/news/${item.slug}`}
@@ -137,8 +137,8 @@ export default function CategoryBand({
     <div
       className={
         layout === "lead-right"
-          ? "lg:pr-7 lg:border-r lg:border-[#E6E6E6] space-y-7"
-          : "lg:pl-7 space-y-7"
+          ? "pt-6 border-t border-[#E6E6E6] lg:pt-0 lg:border-t-0 lg:pr-7 lg:border-r lg:border-[#E6E6E6] space-y-7"
+          : "pt-6 border-t border-[#E6E6E6] lg:pt-0 lg:border-t-0 lg:pl-7 space-y-7"
       }
     >
       {sideArticles.map((item, idx) =>
@@ -177,7 +177,7 @@ export default function CategoryBand({
 
   return (
     <section className="w-full bg-white py-7">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] 2xl:max-w-[1380px] mx-auto px-4 sm:px-6">
         {/* Thick Top Rule + Category Heading Link + Thin Bottom Rule */}
         <div className="border-t-[3px] border-[#181716] pt-4 pb-3 border-b border-[#DCDCDC] mb-6">
           <Link

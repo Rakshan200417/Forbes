@@ -57,7 +57,7 @@ export default function SignInModal({ isOpen, onClose }: SignInModalProps) {
       aria-label={`Sign In To ${siteConfig.brandName}`}
     >
       <div
-        className="bg-white w-full max-w-[540px] rounded-[4px] shadow-2xl px-8 sm:px-14 py-8 sm:py-10 relative"
+        className="bg-white w-full max-w-[540px] max-h-[92vh] overflow-y-auto rounded-[4px] shadow-2xl px-6 sm:px-14 py-7 sm:py-10 relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Back Button */}

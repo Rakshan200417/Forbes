@@ -14,8 +14,8 @@ export default function QuoteOfTheDay({
 }: QuoteOfTheDayProps) {
   return (
     <section id="quote-of-the-day" className="w-full bg-white py-8">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-        <div className="relative border-[6px] border-[#E8E2C8] px-6 sm:px-14 py-9 text-center">
+      <div className="max-w-[1280px] 2xl:max-w-[1380px] mx-auto px-4 sm:px-6">
+        <div className="relative border-[5px] sm:border-[6px] border-[#E8E2C8] px-5 sm:px-14 py-8 sm:py-9 text-center">
           {/* Overlapping Top Title */}
           <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-white px-4 text-[13px] font-medium tracking-[0.14em] uppercase text-[#767676] whitespace-nowrap">
             QUOTE OF THE DAY
@@ -30,39 +30,39 @@ export default function QuoteOfTheDay({
           </p>
 
           {/* Share Icons Row */}
-          <div className="mt-4 flex items-center justify-center gap-4 text-[#666666]">
+          <div className="mt-4 flex items-center justify-center gap-2 sm:gap-4 text-[#666666]">
             <button
               type="button"
               aria-label="Share quote"
-              className="hover:text-[#181716] transition-colors"
+              className="p-2 hover:text-[#181716] transition-colors"
             >
               <Share2 className="w-4 h-4" />
             </button>
             <button
               type="button"
               aria-label="Share on Facebook"
-              className="hover:text-[#181716] transition-colors text-[13px] font-bold"
+              className="p-2 hover:text-[#181716] transition-colors text-[13px] font-bold"
             >
               f
             </button>
             <button
               type="button"
               aria-label="Share on X"
-              className="hover:text-[#181716] transition-colors text-[13px] font-bold"
+              className="p-2 hover:text-[#181716] transition-colors text-[13px] font-bold"
             >
               𝕏
             </button>
             <button
               type="button"
               aria-label="Share on LinkedIn"
-              className="hover:text-[#181716] transition-colors"
+              className="p-2 hover:text-[#181716] transition-colors"
             >
               <Linkedin className="w-4 h-4" />
             </button>
             <button
               type="button"
               aria-label="Share via Email"
-              className="hover:text-[#181716] transition-colors"
+              className="p-2 hover:text-[#181716] transition-colors"
             >
               <Mail className="w-4 h-4" />
             </button>

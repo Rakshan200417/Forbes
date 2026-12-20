@@ -79,19 +79,19 @@ export default function SubscribePage() {
       {/* Dark Hero Section with Overlapping Pricing Cards */}
       <section className="w-full relative">
         {/* Dark Background Band */}
-        <div className="bg-[#232323] text-white pt-14 pb-44 px-4 text-center">
+        <div className="bg-[#232323] text-white pt-10 pb-36 sm:pt-14 sm:pb-44 px-4 text-center">
           <div className="max-w-[760px] mx-auto">
-            <h1 className="font-serif font-normal text-[36px] sm:text-[46px] leading-[1.15]">
+            <h1 className="font-serif font-normal text-[30px] sm:text-[46px] leading-[1.15]">
               {siteConfig.tagline}
             </h1>
-            <p className="text-[16px] sm:text-[17px] leading-[1.6] text-white/85 mt-4 max-w-[600px] mx-auto">
+            <p className="text-[14.5px] sm:text-[17px] leading-[1.6] text-white/85 mt-3.5 sm:mt-4 max-w-[600px] mx-auto">
               Unlock unlimited digital access to the stories you care about, plus receive our award-winning magazine delivered directly to you—all year long.
             </p>
           </div>
         </div>
 
         {/* Overlapping 2-Column Pricing Cards */}
-        <div className="max-w-[820px] mx-auto px-4 -mt-32 relative z-10">
+        <div className="max-w-[820px] mx-auto px-4 -mt-24 sm:-mt-32 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Plan 1: ANNUAL (Most Popular) */}
             <div className="relative bg-white border border-[#E5E5E5] shadow-[0_6px_24px_rgba(0,0,0,0.08)] rounded-[4px] p-7 text-center flex flex-col justify-between">

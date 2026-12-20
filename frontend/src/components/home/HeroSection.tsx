@@ -58,7 +58,7 @@ export default function HeroSection({
 
   return (
     <section className="w-full bg-white pt-4 pb-8">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1280px] 2xl:max-w-[1380px] mx-auto px-4 sm:px-6">
         {/* Edition Dropdown */}
         <div className="relative inline-block mb-3">
           <button
@@ -101,7 +101,7 @@ export default function HeroSection({
         <div className="border-t border-[#DCDCDC] mb-6" />
 
         {/* Asymmetric 2-Column Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_350px] gap-8 lg:gap-0">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_350px] 2xl:grid-cols-[minmax(0,1fr)_380px] gap-8 lg:gap-0">
           {/* LEFT MAIN COLUMN (~68%) */}
           <div className="lg:pr-8 lg:border-r lg:border-[#E6E6E6]">
             {/* Cover Story */}
@@ -143,11 +143,11 @@ export default function HeroSection({
             </article>
 
             {/* 2-Column Sub-Stories below Cover Story */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-7 border-b border-[#E6E6E6] sm:divide-x sm:divide-[#E6E6E6]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 sm:py-7 border-b border-[#E6E6E6] divide-y divide-[#E6E6E6] sm:divide-y-0 sm:divide-x">
               {subStories.map((story, index) => (
                 <article
                   key={story.id}
-                  className={index === 1 ? "sm:pl-6" : ""}
+                  className={index === 1 ? "pt-6 sm:pt-0 sm:pl-6" : ""}
                 >
                   <Link href={`/news/${story.slug}`} className="group block">
                     {story.image && (
@@ -197,7 +197,7 @@ export default function HeroSection({
                   />
                   <button
                     type="submit"
-                    className="h-[44px] px-7 bg-[#007AC8] hover:bg-[#005F9E] text-white text-[14px] font-semibold rounded-[4px] transition-colors whitespace-nowrap"
+                    className="w-full sm:w-auto h-[44px] px-7 bg-[#007AC8] hover:bg-[#005F9E] text-white text-[14px] font-semibold rounded-[4px] transition-colors whitespace-nowrap"
                   >
                     Sign Up
                   </button>
@@ -224,14 +224,14 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={onOpenSignIn}
-                  className="bg-[#007AC8] hover:bg-[#005F9E] text-white text-[13px] font-semibold px-4 py-2 rounded-[4px] transition-colors mb-5"
+                  className="w-full sm:w-auto text-center bg-[#007AC8] hover:bg-[#005F9E] text-white text-[13px] font-semibold px-4 py-2.5 sm:py-2 rounded-[4px] transition-colors mb-5"
                 >
                   Sign In Or Register
                 </button>
               ) : (
                 <Link
                   href="/login"
-                  className="inline-block bg-[#007AC8] hover:bg-[#005F9E] text-white text-[13px] font-semibold px-4 py-2 rounded-[4px] transition-colors mb-5"
+                  className="block sm:inline-block w-full sm:w-auto text-center bg-[#007AC8] hover:bg-[#005F9E] text-white text-[13px] font-semibold px-4 py-2.5 sm:py-2 rounded-[4px] transition-colors mb-5"
                 >
                   Sign In Or Register
                 </Link>
@@ -257,7 +257,7 @@ export default function HeroSection({
                             type="button"
                             onClick={() => toggleSave(item.id)}
                             aria-label="Save article"
-                            className="text-[#007AC8] hover:text-[#005F9E] transition-colors"
+                            className="p-2 -m-2 text-[#007AC8] hover:text-[#005F9E] transition-colors"
                           >
                             <Bookmark
                               className="w-4 h-4"
@@ -372,7 +372,7 @@ export default function HeroSection({
                         type="button"
                         onClick={() => toggleSave(item.id)}
                         aria-label="Bookmark story"
-                        className="text-[#007AC8] hover:text-[#005F9E] mt-1 shrink-0"
+                        className="p-2 -m-1 text-[#007AC8] hover:text-[#005F9E] mt-0.5 shrink-0"
                       >
                         <Bookmark
                           className="w-4 h-4"

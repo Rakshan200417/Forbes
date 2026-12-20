@@ -18,7 +18,7 @@ export default function AdBanner({
 
   return (
     <section className="w-full py-5 bg-white">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 flex flex-col items-center">
+      <div className="max-w-[1280px] 2xl:max-w-[1380px] mx-auto px-4 sm:px-6 flex flex-col items-center">
         <span className="text-[10px] font-medium tracking-[0.1em] uppercase text-[#767676] mb-2">
           ADVERTISEMENT
         </span>

@@ -205,10 +205,44 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Legal Bar */}
-        <div className="pt-6 border-t border-[#DCDCDC] flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-[11px] text-[#555555]">
-          <p>
-            © {currentYear} {siteConfig.legalName}. All Rights Reserved.
-          </p>
+        <div className="pt-6 border-t border-[#DCDCDC] flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[11px] text-[#555555]">
+          <div className="flex flex-wrap items-center gap-3">
+            <p>
+              © {currentYear} {siteConfig.legalName}. All Rights Reserved.
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/advertise"
+                className="bg-[#DC0000] hover:bg-[#B30000] text-white text-[11px] font-semibold px-3 py-1.5 rounded-[3px] transition-colors"
+              >
+                Advertise With Us
+              </Link>
+              <Link
+                href="/contact-us"
+                className="bg-[#181716] hover:bg-[#333333] text-white text-[11px] font-semibold px-3 py-1.5 rounded-[3px] transition-colors"
+              >
+                Contact Us
+              </Link>
+              <Link
+                href="/leadership"
+                className="bg-white hover:bg-[#EAEAEA] text-[#181716] border border-[#CCCCCC] text-[11px] font-semibold px-3 py-1.5 rounded-[3px] transition-colors"
+              >
+                Leadership
+              </Link>
+              <a
+                href="/rss.xml"
+                className="bg-white hover:bg-[#EAEAEA] text-[#181716] border border-[#CCCCCC] text-[11px] font-semibold px-3 py-1.5 rounded-[3px] transition-colors"
+              >
+                RSS Feed
+              </a>
+              <Link
+                href="/sitemap"
+                className="bg-white hover:bg-[#EAEAEA] text-[#181716] border border-[#CCCCCC] text-[11px] font-semibold px-3 py-1.5 rounded-[3px] transition-colors"
+              >
+                Sitemap
+              </Link>
+            </div>
+          </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             {siteConfig.footer.legalLinks.map((link, idx) => (
               <React.Fragment key={link.label}>

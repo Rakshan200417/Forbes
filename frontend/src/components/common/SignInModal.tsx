@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import { getDashboardPathForRole } from "@/lib/roleRouting";
 
 interface SignInModalProps {
   isOpen: boolean;
@@ -11,15 +13,19 @@ interface SignInModalProps {
 }
 
 export default function SignInModal({ isOpen, onClose }: SignInModalProps) {
+  const router = useRouter();
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
-  const [step, setStep] = useState<"email" | "password">("email");
-  const [statusMessage, setStatusMessage] = useState("");
+  const [step, setStep] = useState<"email" | "login" | "register">("email");
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
     if (!isOpen) {
       setStep("email");
-      setStatusMessage("");
+      setErrorMsg("");
+      setPassword("");
       return;
     }
     const prevOverflow = document.body.style.overflow;
@@ -36,16 +42,64 @@ export default function SignInModal({ isOpen, onClose }: SignInModalProps) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleEmailContinue = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (step === "email") {
-      if (!email.trim()) return;
-      setStep("password");
-      return;
+    const cleaned = email.trim().toLowerCase();
+    if (!cleaned) return;
+    setLoading(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/auth/check-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleaned }),
+      });
+      const data = await res.json();
+      setStep(res.ok && data.exists ? "login" : "register");
+    } catch {
+      setErrorMsg("Could not connect to backend API. Ensure Forbes/backend is running.");
+    } finally {
+      setLoading(false);
     }
-    setStatusMessage(
-      `Ready to sign in as ${email}. Backend JWT authentication will be connected in Step 6.`
-    );
+  };
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setErrorMsg("");
+
+    const endpoint = step === "login" ? "/api/auth/login" : "/api/auth/signup";
+    const payload =
+      step === "login"
+        ? { email: email.trim().toLowerCase(), password }
+        : { name: name.trim(), email: email.trim().toLowerCase(), password };
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMsg(data?.error || "Authentication failed.");
+        setLoading(false);
+        return;
+      }
+
+      if (data.user) {
+        localStorage.setItem("user", JSON.stringify(data.user));
+        window.dispatchEvent(new CustomEvent("userProfileUpdated"));
+        onClose();
+        router.push(getDashboardPathForRole(data.user.role));
+      }
+    } catch {
+      setErrorMsg("Could not connect to backend API.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -64,9 +118,9 @@ export default function SignInModal({ isOpen, onClose }: SignInModalProps) {
         <button
           type="button"
           onClick={() => {
-            if (step === "password") {
+            if (step !== "email") {
               setStep("email");
-              setStatusMessage("");
+              setErrorMsg("");
             } else {
               onClose();
             }
@@ -78,59 +132,89 @@ export default function SignInModal({ isOpen, onClose }: SignInModalProps) {
         </button>
 
         {/* Heading */}
-        <h2 className="font-serif font-normal text-[30px] sm:text-[32px] leading-tight text-[#181716]">
-          Sign In To {siteConfig.brandName}
+        <h2 className="font-serif font-normal text-[28px] sm:text-[32px] leading-tight text-[#181716]">
+          {step === "email"
+            ? `Sign In To ${siteConfig.brandName}`
+            : step === "login"
+            ? "Welcome Back"
+            : "Create Free Account"}
         </h2>
         <p className="text-[14px] leading-[1.5] text-[#4A4A4A] mt-2.5">
           {step === "email"
-            ? "Don't have an account? The email address you provide will be used to create one."
-            : `Enter your password for ${email} to continue.`}
+            ? "New users register as a Reader account. Admin, Writer, and Contributor accounts are created by an Admin — sign in with your credentials."
+            : step === "login"
+            ? `Enter your password for ${email}.`
+            : `Create a free Reader account for ${email} to save articles to your Reading List.`}
         </p>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          {step === "email" ? (
-            <div>
+        {step === "email" ? (
+          <form onSubmit={handleEmailContinue} className="mt-6 space-y-4">
+            <input
+              type="email"
+              required
+              autoFocus
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email"
+              className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#767676] focus:outline-none focus:border-[#007AC8]"
+            />
+            <button
+              type="submit"
+              disabled={!email.trim() || loading}
+              className={`w-full h-[48px] rounded-[4px] text-[14.5px] font-semibold transition-colors ${
+                email.trim() && !loading
+                  ? "bg-[#007AC8] hover:bg-[#005F9E] text-white"
+                  : "bg-[#EAEAEA] text-[#A0A0A0] cursor-not-allowed"
+              }`}
+            >
+              {loading ? "Checking..." : "Continue"}
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
+            {step === "register" && (
               <input
-                type="email"
+                type="text"
                 required
                 autoFocus
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Full Name"
                 className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#767676] focus:outline-none focus:border-[#007AC8]"
               />
-            </div>
-          ) : (
-            <div>
-              <input
-                type="password"
-                required
-                autoFocus
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-                className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#767676] focus:outline-none focus:border-[#007AC8]"
-              />
-            </div>
-          )}
+            )}
+            <input
+              type="password"
+              required
+              minLength={6}
+              autoFocus={step === "login"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={step === "register" ? "Create Password (min. 6 chars)" : "Password"}
+              className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#767676] focus:outline-none focus:border-[#007AC8]"
+            />
+            <button
+              type="submit"
+              disabled={!password.trim() || loading}
+              className={`w-full h-[48px] rounded-[4px] text-[14.5px] font-semibold transition-colors ${
+                password.trim() && !loading
+                  ? "bg-[#007AC8] hover:bg-[#005F9E] text-white"
+                  : "bg-[#EAEAEA] text-[#A0A0A0] cursor-not-allowed"
+              }`}
+            >
+              {loading
+                ? "Please wait..."
+                : step === "login"
+                ? "Sign In"
+                : "Register & Continue"}
+            </button>
+          </form>
+        )}
 
-          <button
-            type="submit"
-            disabled={step === "email" ? !email.trim() : !password.trim()}
-            className={`w-full h-[48px] rounded-[4px] text-[14.5px] font-semibold transition-colors ${
-              (step === "email" ? email.trim() : password.trim())
-                ? "bg-[#007AC8] hover:bg-[#005F9E] text-white"
-                : "bg-[#EAEAEA] text-[#A0A0A0] cursor-not-allowed"
-            }`}
-          >
-            {step === "email" ? "Continue" : "Sign In"}
-          </button>
-        </form>
-
-        {statusMessage && (
-          <div className="mt-4 p-3 bg-[#F0F8FF] border border-[#007AC8]/30 rounded-[4px] text-[12.5px] text-[#005F9E]">
-            {statusMessage}
+        {errorMsg && (
+          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-[4px] text-[12.5px] text-red-700">
+            {errorMsg}
           </div>
         )}
 

@@ -23,3 +23,113 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Rich Text Editor Canvas & Inline Image Figure Styling */
+.editor-canvas,
+.article-body-prose {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+.editor-canvas p,
+.editor-canvas h2,
+.editor-canvas h3,
+.editor-canvas blockquote,
+.editor-canvas li,
+.article-body-prose p,
+.article-body-prose h2,
+.article-body-prose h3,
+.article-body-prose blockquote,
+.article-body-prose li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.editor-canvas img,
+.editor-canvas figure {
+  cursor: grab;
+  -webkit-user-drag: element;
+}
+.editor-canvas img:active,
+.editor-canvas figure:active {
+  cursor: grabbing;
+}
+.editor-canvas figure {
+  position: relative;
+  max-width: 100%;
+  transition: opacity 0.15s ease;
+}
+.editor-canvas figure img,
+.article-body-prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.editor-canvas p,
+.article-body-prose p {
+  margin-bottom: 1rem;
+}
+.editor-canvas h2,
+.article-body-prose h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.5rem 0 0.75rem;
+}
+.editor-canvas h3,
+.article-body-prose h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.25rem 0 0.6rem;
+}
+.editor-canvas blockquote,
+.article-body-prose blockquote {
+  border-left: 4px solid #DC0000;
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  font-style: italic;
+  color: #444444;
+}
+.editor-canvas ul,
+.article-body-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0 1rem;
+}
+.editor-canvas ol,
+.article-body-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0 1rem;
+}
+.editor-canvas a,
+.article-body-prose a {
+  color: #007AC8;
+  text-decoration: underline;
+}
+.editor-canvas pre,
+.article-body-prose pre {
+  background: #181716;
+  color: #f4f4f5;
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.editor-canvas:empty::before {
+  content: attr(data-placeholder);
+  color: #a3a3a3;
+  pointer-events: none;
+}
+.editor-canvas::after,
+.article-body-prose::after {
+  content: "";
+  display: table;
+  clear: both;
+}

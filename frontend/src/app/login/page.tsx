@@ -2,16 +2,24 @@
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { siteConfig } from "@/config/siteConfig";
+import { getDashboardPathForRole } from "@/lib/roleRouting";
 
 function LoginCardContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectPath = searchParams.get("path");
+  const initialMode = searchParams.get("mode");
+
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
-  const [step, setStep] = useState<"email" | "password">("email");
-  const [statusMessage, setStatusMessage] = useState("");
+  const [step, setStep] = useState<"email" | "login" | "register">(
+    initialMode === "register" ? "register" : "email"
+  );
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const contextLabel =
     redirectPath === "/for-you"
@@ -20,35 +28,103 @@ function LoginCardContent() {
       ? "Reading List"
       : null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (step === "email") {
-      if (!email.trim()) return;
-      setStep("password");
-      return;
+  const getDestination = (role: string) => {
+    const personalDashboard = getDashboardPathForRole(role);
+    // Stakeholders (Admin, Super Admin, Writer, Contributor) always land on their personal dashboard
+    if (role !== "reader") {
+      return personalDashboard;
     }
-    setStatusMessage(
-      `Ready to sign in as ${email}${
-        contextLabel ? ` and open ${contextLabel}` : ""
-      }. Backend JWT auth will be connected in Step 6.`
-    );
+    // Reader returning from a bookmarked article goes back to that article
+    if (redirectPath && redirectPath.startsWith("/news/")) {
+      return redirectPath;
+    }
+    return personalDashboard;
+  };
+
+  const handleEmailContinue = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = email.trim().toLowerCase();
+    if (!cleaned) return;
+    setLoading(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/auth/check-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleaned }),
+      });
+      const data = await res.json();
+      if (res.ok && data.exists) {
+        setStep("login");
+      } else {
+        setStep("register");
+      }
+    } catch {
+      setErrorMsg("Could not reach the backend server. Start Forbes/backend on port 5000.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setErrorMsg("");
+
+    const endpoint = step === "login" ? "/api/auth/login" : "/api/auth/signup";
+    const payload =
+      step === "login"
+        ? { email: email.trim().toLowerCase(), password }
+        : { name: name.trim(), email: email.trim().toLowerCase(), password };
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMsg(data?.error || "Authentication failed. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      if (data.user) {
+        localStorage.setItem("user", JSON.stringify(data.user));
+        window.dispatchEvent(new CustomEvent("userProfileUpdated"));
+        router.push(getDestination(data.user.role));
+      }
+    } catch {
+      setErrorMsg("Could not connect to backend API. Ensure MySQL and backend are running.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="bg-white w-full max-w-[540px] border border-[#EFEFEF] shadow-[0_2px_12px_rgba(0,0,0,0.04)] rounded-[4px] px-6 sm:px-14 py-8 sm:py-12">
-      <h1 className="font-serif font-normal text-[30px] sm:text-[32px] leading-tight text-[#181716]">
-        Enter Email To Continue
+      <h1 className="font-serif font-normal text-[28px] sm:text-[32px] leading-tight text-[#181716]">
+        {step === "email"
+          ? "Enter Email To Continue"
+          : step === "login"
+          ? "Welcome Back"
+          : "Create Your Free Account"}
       </h1>
       <p className="text-[14px] leading-[1.55] text-[#4A4A4A] mt-2.5">
         {step === "email"
           ? contextLabel
-            ? `Sign in or create an account to access your ${contextLabel}. The email address you provide will be used to create one.`
-            : "Don't have an account? The email address you provide will be used to create one."
-          : `Enter your password for ${email} to continue.`}
+            ? `Sign in or register as a Reader to access your ${contextLabel}. Staff accounts (Admin, Writer, Contributor) are created by an Admin.`
+            : "New visitors register as a Reader account. Admin, Writer, and Contributor accounts are created by an Admin — sign in with your credentials."
+          : step === "login"
+          ? `Sign in to ${siteConfig.brandName} with ${email}`
+          : "Register a free Reader account to bookmark articles to your Reading List. (Staff accounts are created by Admin.)"}
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        {step === "email" ? (
+      {step === "email" ? (
+        <form onSubmit={handleEmailContinue} className="mt-6 space-y-4">
           <div>
             <label
               htmlFor="login-email"
@@ -67,20 +143,76 @@ function LoginCardContent() {
               className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#007AC8]"
             />
           </div>
-        ) : (
+
+          <button
+            type="submit"
+            disabled={!email.trim() || loading}
+            className={`w-full h-[48px] rounded-[4px] text-[14.5px] font-semibold transition-colors ${
+              email.trim() && !loading
+                ? "bg-[#007AC8] hover:bg-[#005F9E] text-white"
+                : "bg-[#EAEAEA] text-[#A0A0A0] cursor-not-allowed"
+            }`}
+          >
+            {loading ? "Checking..." : "Continue"}
+          </button>
+        </form>
+      ) : (
+        <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
+          {step === "register" && (
+            <>
+              <div>
+                <label
+                  htmlFor="register-name"
+                  className="block text-[11px] font-medium text-[#767676] mb-1"
+                >
+                  Full Name
+                </label>
+                <input
+                  id="register-name"
+                  type="text"
+                  required
+                  autoFocus
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your full name"
+                  className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#007AC8]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="register-email"
+                  className="block text-[11px] font-medium text-[#767676] mb-1"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="register-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#007AC8]"
+                />
+              </div>
+            </>
+          )}
+
           <div>
             <div className="flex items-center justify-between mb-1">
               <label
                 htmlFor="login-password"
                 className="block text-[11px] font-medium text-[#767676]"
               >
-                Password
+                Password {step === "register" ? "(min. 6 characters)" : ""}
               </label>
               <button
                 type="button"
                 onClick={() => {
                   setStep("email");
-                  setStatusMessage("");
+                  setPassword("");
+                  setErrorMsg("");
                 }}
                 className="text-[11.5px] text-[#007AC8] hover:underline"
               >
@@ -91,31 +223,51 @@ function LoginCardContent() {
               id="login-password"
               type="password"
               required
-              autoFocus
+              minLength={6}
+              autoFocus={step === "login"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
+              placeholder={step === "register" ? "Create a password" : "Enter password"}
               className="w-full h-[50px] px-4 border border-[#DCDCDC] rounded-[4px] text-[14.5px] text-[#181716] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#007AC8]"
             />
           </div>
-        )}
 
-        <button
-          type="submit"
-          disabled={step === "email" ? !email.trim() : !password.trim()}
-          className={`w-full h-[48px] rounded-[4px] text-[14.5px] font-semibold transition-colors ${
-            (step === "email" ? email.trim() : password.trim())
-              ? "bg-[#007AC8] hover:bg-[#005F9E] text-white"
-              : "bg-[#EAEAEA] text-[#A0A0A0] cursor-not-allowed"
-          }`}
-        >
-          {step === "email" ? "Continue" : "Sign In"}
-        </button>
-      </form>
+          <button
+            type="submit"
+            disabled={!password.trim() || loading}
+            className={`w-full h-[48px] rounded-[4px] text-[14.5px] font-semibold transition-colors ${
+              password.trim() && !loading
+                ? "bg-[#007AC8] hover:bg-[#005F9E] text-white"
+                : "bg-[#EAEAEA] text-[#A0A0A0] cursor-not-allowed"
+            }`}
+          >
+            {loading
+              ? "Please wait..."
+              : step === "login"
+              ? "Sign In"
+              : "Register & Continue"}
+          </button>
 
-      {statusMessage && (
-        <div className="mt-4 p-3 bg-[#F0F8FF] border border-[#007AC8]/30 rounded-[4px] text-[12.5px] text-[#005F9E]">
-          {statusMessage}
+          <div className="text-center pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setStep(step === "login" ? "register" : "login");
+                setErrorMsg("");
+              }}
+              className="text-[12.5px] text-[#007AC8] hover:underline"
+            >
+              {step === "login"
+                ? "Need a new account? Register instead"
+                : "Already registered? Sign in instead"}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {errorMsg && (
+        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-[4px] text-[12.5px] text-red-700">
+          {errorMsg}
         </div>
       )}
 
@@ -182,7 +334,6 @@ function LoginCardContent() {
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      {/* Minimal Dark Masthead Bar (exact match to account.forbes.com/sign-in) */}
       <header className="w-full h-[56px] bg-[#181716] flex items-center justify-center px-4">
         <Link href="/" aria-label={`${siteConfig.brandName} Home`}>
           <img

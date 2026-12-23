@@ -5,6 +5,13 @@ import { siteConfig } from "@/config/siteConfig";
 export const metadata: Metadata = {
   title: `${siteConfig.brandName} | Business, Investing, Technology, Entrepreneurship & Leadership`,
   description: siteConfig.description,
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({

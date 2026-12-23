@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Classic high-contrast editorial serif "F" in pure black on transparent background -->
+  <path
+    fill="#000000"
+    d="M15 8
+       H49.5
+       L50 20.5
+       H47.6
+       C46.5 14.5 43.2 11.4 36.8 11.4
+       H32.2
+       V29.8
+       H36.6
+       C40.4 29.8 42.1 27.6 42.9 23.2
+       H45.2
+       V39.6
+       H42.9
+       C42.1 35.1 40.4 33.1 36.6 33.1
+       H32.2
+       V52.5
+       C32.2 54.4 33.6 55.1 36.8 55.3
+       L39 55.5
+       V58
+       H15
+       V55.5
+       L17.2 55.3
+       C20.4 55.1 21.8 54.4 21.8 52.5
+       V13.5
+       C21.8 11.6 20.4 10.9 17.2 10.7
+       L15 10.5
+       Z"
+  />
+</svg>
